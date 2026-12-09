@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrículas - CCA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-body">
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <h4>SISTEMA CCA</h4>
+                <small>Administración escolar</small>
+        </div>
+        <nav class="sidebar-menu" id="menuPrincipal">
+        <!-- El menú se genera desde JavaScript -->
+        </nav>
+    </aside>
+    <main class="main-content">
+        <!-- BARRA SUPERIOR -->
+        <header class="topbar d-flex justify-content-between align-items-center flex-wrap">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-outline-secondary d-md-none" id="btnMenu">☰</button>
+                <h5 class="mb-0 fw-bold" id="tituloPagina">
+                    Administración de matriculas
+                </h5>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="text-end d-none d-sm-block">
+                    <div class="fw-bold" id="nombreUsuario"></div>
+                    <small class="text-muted" id="rolUsuario"></small>
+                </div>
+                <div class="user-avatar" id="avatarUsuario">
+                    U
+                </div>
+                <button class="btn btn-outline-danger btn-sm" onclick="cerrarSesion()">Cerrar Sesion
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-sm d-md-none" id="btnMenu">
+                        ☰ Menú
+                </button>
+            </div>
+        </header>
+        <section class="dashboard-content">
+            <!-- BÚSQUEDA -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <input type="text" class="form-control" id="buscarMatricula" placeholder="Buscar matricula por NIE, estudiante, sección, grado o período...">
+                </div>
+            </div>
+            <div id="mensaje" class="alert d-none"></div>
+            <!-- Filtros -->
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                            <button class="btn btn-primary" onclick="abrirModalNuevo()">
+                                + Nueva matrícula
+                            </button>
+                            <button class="btn btn-outline-primary" id="btnRecargar">
+                                Actualizar listado
+                            </button>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="filtroPeriodo" class="form-label">
+                                    Período escolar
+                                </label>
+                                <select class="form-select" id="filtroPeriodo">
+                                    <option value="">Todos los períodos</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="filtroSeccion" class="form-label">
+                                    Sección
+                                </label>
+                                <select class="form-select" id="filtroSeccion">
+                                    <option value="">Todas las secciones</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="filtroEstado" class="form-label">
+                                    Estado
+                                </label>
+                                <select class="form-select" id="filtroEstado">
+                                    <option value="">Todos los estados</option>
+                                    <option value="ACTIVA">Activa</option>
+                                    <option value="RETIRADA">Retirada</option>                                        <option value="FINALIZADA">Finalizada</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tabla -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <!--th>ID</th-->
+                                        <th>NIE</th>
+                                        <th>Estudiante</th>
+                                        <th>Nivel</th>
+                                        <th>Grado</th>
+                                        <th>Sección</th>
+                                        <th>Período</th>
+                                        <th>Fecha matrícula</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaMatriculas">
+                                    <tr>
+                                        <td colspan="9" class="text-center text-muted">
+                                            Cargando matrículas...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="totalMatriculas" class="text-muted small mt-2"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    <!-- Modal de registro y edición -->
+    <div class="modal fade" id="modalMatricula" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModal">Nueva matrícula</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <form id="formMatricula">
+
+                    <div class="modal-body">
+
+                        <input type="hidden" id="matriculaId">
+
+                        <div class="row">
+
+                            <div class="col-md-12 mb-3">
+                                <label for="estudianteId" class="form-label">
+                                    Estudiante *
+                                </label>
+                                <select class="form-select" id="estudianteId" required>
+                                    <option value="">Selecciona un estudiante</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="seccionId" class="form-label">
+                                    Sección *
+                                </label>
+                                <select class="form-select" id="seccionId" required>
+                                    <option value="">Selecciona una sección</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="periodoId" class="form-label">
+                                    Período escolar *
+                                </label>
+                                <select class="form-select" id="periodoId" required>
+                                    <option value="">Selecciona un período</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="fechaMatricula" class="form-label">
+                                    Fecha de matrícula *
+                                </label>
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    id="fechaMatricula"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <small class="text-muted">
+                            Los campos marcados con * son obligatorios.
+                        </small>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+
+                        <button type="submit" class="btn btn-primary" id="btnGuardar">
+                            Guardar matrícula
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/matriculas.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+
+body.dashboard-body {
+    background: #f4f6f9;
+    margin: 0;
+}
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #17365d;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: transform 0.3s;
+
+    /* Permitir desplazamiento vertical */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #547493;
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #17365d;
+}
+
+.sidebar-brand {
+    padding: 25px 20px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.sidebar-brand h4 {
+    font-weight: bold;
+    margin: 0;
+}
+
+.sidebar-menu {
+    padding: 20px 12px;
+}
+
+.sidebar-menu .menu-title {
+    color: #aebfd2;
+    font-size: 11px;
+    text-transform: uppercase;
+    padding: 15px 12px 8px;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu a {
+    display: block;
+    color: #dce6f1;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: #31577f;
+    color: white;
+}
+
+.main-content {
+    margin-left: 260px;
+    min-height: 100vh;
+}
+
+.topbar {
+    background: white;
+    padding: 15px 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.dashboard-content {
+    padding: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    height: 100%;
+}
+
+.stat-card h6 {
+    color: #718096;
+    font-size: 14px;
+}
+
+.stat-card h3 {
+    font-weight: bold;
+    color: #17365d;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #17365d;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .dashboard-content {
+        padding: 18px;
+    }
+}
+
+/* =====================================
+   AJUSTES RESPONSIVE DEL DASHBOARD
+===================================== */
+
+/* Evitar desplazamiento horizontal general */
+body.dashboard-body {
+    overflow-x: hidden;
+}
+
+.main-content {
+    width: calc(100% - 260px);
+    min-width: 0;
+}
+
+/* Barra superior */
+.topbar {
+    width: 100%;
+    min-width: 0;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Contenido principal */
+.dashboard-content {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Tarjetas y tablas */
+.dashboard-content .card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.table th,
+.table td {
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+/* Botones de acciones */
+.table td:last-child {
+    white-space: normal;
+}
+
+.table td:last-child .d-flex {
+    flex-wrap: wrap;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 768px) {
+    .main-content {
+        width: 100%;
+    }
+
+    .topbar {
+        padding: 12px 15px;
+    }
+
+    .dashboard-content {
+        padding: 18px;
+    }
+}
