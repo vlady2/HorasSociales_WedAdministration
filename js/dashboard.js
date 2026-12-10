@@ -97,7 +97,8 @@ document.addEventListener("DOMContentLoaded", function () {
             "Incidencias",
             "Reportes",
             "Auditoría",
-            "Notificaciones"
+            "Notificaciones",
+            "Horarios de clase"
         ],
 
         SUBDIRECTOR: [
@@ -115,7 +116,8 @@ document.addEventListener("DOMContentLoaded", function () {
             "Incidencias",
             "Reportes",
             "Auditoría",
-            "Notificaciones"
+            "Notificaciones",
+            "Horarios de clase"
         ],
 
         DOCENTE: [
@@ -145,7 +147,8 @@ document.addEventListener("DOMContentLoaded", function () {
         "Estudiantes": "estudiantes.html",
         "Matrículas": "matriculas.html",
         "Secciones": "secciones.html",
-        "Docentes": "docentes.html"
+        "Docentes": "docentes.html",
+        "Horarios de clase": "horarios.html",
     };
 
     // Detectar menú
