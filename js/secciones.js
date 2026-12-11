@@ -244,7 +244,7 @@ function aplicarFiltrosSecciones() {
 
         // Nota: el nombre de la propiedad corresponde al DTO recibido.
         const coincideNivel =
-            !nivel || String(seccion.nivelEducatidoId) === nivel;
+            !nivel || String(seccion.nivelEducativoId) === nivel;
 
         const coincideEstado =
             estado === "" || String(seccion.activo) === estado;
@@ -364,7 +364,7 @@ function editarSeccion(id) {
     document.getElementById("seccionId").value = seccion.id;
 
     document.getElementById("nivelEducativoId").value =
-        seccion.nivelEducatidoId;
+        seccion.nivelEducativoId;
 
     document.getElementById("gradoSeccion").value = seccion.grado;
 
@@ -401,19 +401,16 @@ async function guardarSeccion(evento) {
 
     const boton = document.getElementById("btnGuardarSeccion");
 
-    if (!nombre || !grado || !nivelEducativoId) {
-
+    if (!grado || !nivelEducativoId) {
         mostrarErrorFormularioSeccion(
-            "Completa todos los campos obligatorios.",
+            "Debes completar el grado y seleccionar un nivel educativo.",
             "warning"
         );
-
         return;
-
     }
 
     const datos = {
-        nombre: nombre,
+        nombre: nombre === "" ? "" : nombre,
         grado: grado,
         nivelEducativoId: Number(nivelEducativoId)
     };
