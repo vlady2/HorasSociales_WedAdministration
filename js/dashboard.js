@@ -100,7 +100,8 @@ document.addEventListener("DOMContentLoaded", function () {
             "Notificaciones",
             "Horarios de clase",
             "Asignaciones de sección",
-            "Asignaturas"
+            "Asignaturas",
+            "Ofertas de asignaturas"
         ],
 
         SUBDIRECTOR: [
@@ -121,7 +122,8 @@ document.addEventListener("DOMContentLoaded", function () {
             "Notificaciones",
             "Horarios de clase",
             "Asignaciones de sección",
-            "Asignaturas"
+            "Asignaturas",
+            "Ofertas de asignaturas"
         ],
 
         DOCENTE: [
@@ -154,7 +156,8 @@ document.addEventListener("DOMContentLoaded", function () {
         "Docentes": "docentes.html",
         "Horarios de clase": "horarios.html",
         "Asignaciones de sección": "asignaciones-seccion.html",
-        "Asignaturas": "asignaturas.html"
+        "Asignaturas": "asignaturas.html",
+        "Ofertas de asignaturas": "ofertas.html",
     };
 
     // Detectar menú

@@ -214,13 +214,9 @@ function cargarSecciones() {
 }
 
 function cargarPeriodos() {
-
     const select = document.getElementById("periodoId");
-
     select.innerHTML = '<option value="">Seleccione un período</option>';
-
     console.log("Períodos recibidos:", periodos);
-
     console.log("Estado de los períodos:", periodos.map(p => ({
         id: p.id,
         nombre: p.nombre,
@@ -229,9 +225,7 @@ function cargarPeriodos() {
         activo: p.activo,
         tipoActivo: typeof p.activo
     })));
-
     const hoy = obtenerFechaLocal();
-
     const periodosDisponibles = periodos
         .filter(periodo =>
             periodo.activo === true &&
@@ -242,42 +236,28 @@ function cargarPeriodos() {
         .sort((a, b) =>
             a.fechaInicio.localeCompare(b.fechaInicio)
         );
-
     const periodoSeleccionado = periodosDisponibles[0];
-
     if (!periodoSeleccionado) {
-
         select.innerHTML =
             '<option value="">No hay períodos disponibles</option>';
-
         return;
     }
-
     const opcion = document.createElement("option");
-
     opcion.value = periodoSeleccionado.id;
     opcion.textContent = periodoSeleccionado.nombre;
-
     select.appendChild(opcion);
-
     console.log("Período cargado:", periodoSeleccionado);
 }
 
 function cambiarTipoSesion() {
-
     const tipo = document.getElementById("tipoSesion").value;
     const contenedor = document.getElementById("contenedorOferta");
     const selectOferta = document.getElementById("ofertaId");
-
     if (tipo === "ASIGNATURA") {
-
         contenedor.style.display = "block";
         selectOferta.required = true;
-
         cargarOfertasDisponibles();
-
     } else {
-
         contenedor.style.display = "none";
         selectOferta.required = false;
         selectOferta.value = "";
@@ -287,75 +267,56 @@ function cambiarTipoSesion() {
 }
 
 function cargarOfertasDisponibles() {
-
     const tipo = document.getElementById("tipoSesion").value;
-
     if (tipo !== "ASIGNATURA") {
         return;
     }
-
     const seccionId = document.getElementById("seccionId").value;
     const periodoId = document.getElementById("periodoId").value;
     const select = document.getElementById("ofertaId");
-
     select.innerHTML =
         '<option value="">Seleccione una asignatura</option>';
-
     if (!seccionId || !periodoId) {
         return;
     }
-
     const ofertasDisponibles = ofertas.filter(oferta =>
         oferta.activa === true &&
         String(oferta.seccionId) === String(seccionId) &&
         String(oferta.periodoId) === String(periodoId)
     );
-
     ofertasDisponibles.forEach(oferta => {
-
         const opcion = document.createElement("option");
         opcion.value = oferta.id;
         opcion.textContent = oferta.asignatura;
-
         select.appendChild(opcion);
     });
-
     if (ofertasDisponibles.length === 0) {
 
         const opcion = document.createElement("option");
         opcion.value = "";
         opcion.textContent = "No hay asignaturas activas para esta selección";
         opcion.disabled = true;
-
         select.appendChild(opcion);
     }
-    console.log("Respuesta de ofertas:", respuesta);
 }
 
 function abrirNuevoHorario() {
-
     document.getElementById("formHorario").reset();
     document.getElementById("horarioId").value = "";
-
     document.getElementById("tituloModal").textContent = "Nuevo horario";
     document.getElementById("btnGuardar").textContent = "Guardar horario";
-
     document.getElementById("contenedorOferta").style.display = "none";
     document.getElementById("ofertaId").required = false;
     document.getElementById("ofertaId").innerHTML =
         '<option value="">Seleccione una asignatura</option>';
-
     limpiarMensajeFormulario();
-
     modalHorario.show();
 }
 
 function editarHorario(id) {
-
     const horario = horarios.find(
         item => String(item.id) === String(id)
     );
-
     if (!horario) {
         mostrarMensaje(
             "No se encontró el horario seleccionado.",
@@ -363,64 +324,35 @@ function editarHorario(id) {
         );
         return;
     }
-
     document.getElementById("formHorario").reset();
-
     document.getElementById("horarioId").value = horario.id;
-
     // Seleccionar sección y período
-    document.getElementById("seccionId").value =
-        String(horario.seccionId);
-
-    document.getElementById("periodoId").value =
-        String(horario.periodoId);
-
+    document.getElementById("seccionId").value = String(horario.seccionId);
+    document.getElementById("periodoId").value = String(horario.periodoId);
     // Seleccionar tipo de sesión
-    document.getElementById("tipoSesion").value =
-        horario.tipoSesion;
-
-    document.getElementById("diaSemana").value =
-        horario.diaSemana;
-
-    document.getElementById("horaInicio").value =
-        formatearHora(horario.horaInicio);
-
-    document.getElementById("horaFin").value =
-        formatearHora(horario.horaFin);
-
-    document.getElementById("tituloModal").textContent =
-        "Editar horario";
-
-    document.getElementById("btnGuardar").textContent =
-        "Actualizar horario";
-
+    document.getElementById("tipoSesion").value = horario.tipoSesion;
+    document.getElementById("diaSemana").value = horario.diaSemana;
+    document.getElementById("horaInicio").value = formatearHora(horario.horaInicio);
+    document.getElementById("horaFin").value = formatearHora(horario.horaFin);
+    document.getElementById("tituloModal").textContent = "Editar horario";
+    document.getElementById("btnGuardar").textContent = "Actualizar horario";
     // Mostrar u ocultar el selector de asignaturas
     cambiarTipoSesion();
-
     // Si es una sesión por asignatura, seleccionar su oferta
     if (horario.tipoSesion === "ASIGNATURA") {
-
         cargarOfertasDisponibles();
-
-        document.getElementById("ofertaId").value =
-            String(horario.ofertaId);
+        document.getElementById("ofertaId").value = String(horario.ofertaId);
     }
-
     limpiarMensajeFormulario();
-
     modalHorario.show();
 }
 
 async function guardarHorario(evento) {
-
     evento.preventDefault();
-
     const id = document.getElementById("horarioId").value;
     const tipoSesion = document.getElementById("tipoSesion").value;
-
     const horaInicio = document.getElementById("horaInicio").value;
     const horaFin = document.getElementById("horaFin").value;
-
     if (horaFin <= horaInicio) {
         mostrarMensajeFormulario(
             "La hora de finalización debe ser posterior a la hora de inicio.",
@@ -428,7 +360,6 @@ async function guardarHorario(evento) {
         );
         return;
     }
-
     const solicitud = {
         seccionId: Number(document.getElementById("seccionId").value),
         periodoId: Number(document.getElementById("periodoId").value),

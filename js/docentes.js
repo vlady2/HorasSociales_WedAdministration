@@ -560,8 +560,9 @@ async function guardarAsignacionDocente(evento) {
 
         }
 
-
         modalAsignacionDocente.hide();
+
+        await cargarDatosDocentes();
 
         mostrarMensajeDocente(
 
@@ -572,8 +573,6 @@ async function guardarAsignacionDocente(evento) {
             "success"
 
         );
-
-        await cargarDatosDocentes();
 
 
     } catch (error) {
@@ -659,27 +658,15 @@ async function cambiarEstadoAsignacionDocente(id, accion) {
             );
 
         }
-
-
+        await cargarDatosDocentes();
         mostrarMensajeDocente(
-
             accion === "activar"
                 ? "La asignación se activó correctamente."
                 : "La asignación se desactivó correctamente.",
-
             "success"
-
         );
-
-        await cargarDatosDocentes();
-
-
     } catch (error) {
-
         console.error("Error al cambiar estado:", error);
-
         mostrarErrorDocente(error.message);
-
     }
-
 }
